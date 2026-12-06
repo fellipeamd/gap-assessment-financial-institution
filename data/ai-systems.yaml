@@ -1,0 +1,72 @@
+# AI system inventory (ISO/IEC 42001 A.4 resources and A.6 life cycle; feeds the DORA ICT asset inventory, Art. 8).
+- id: AI-01
+  name: ScoreEngine v1
+  status: In production since 2023. Retirement planned for Q1 2028 when AI-04 goes live.
+  purpose: Scores consumer loan and credit card applications (0 to 1,000) and recommends approve, refer or decline.
+  business_owner: Head of Retail Lending
+  technical_owner: Head of Data & AI
+  technique: Gradient-boosted decision trees, built in-house
+  inputs: Application form, core banking account history, Central Individual Credit Register result
+  output_effect: Auto-approve (score 720 or more and loan up to EUR 15k), auto-decline (score below 480), otherwise referral to a credit analyst
+  affected_persons: Consumer credit applicants (natural persons)
+  hosting: Bank environment at CloudCo, EU region
+  third_parties: [CloudCo]
+  iso_scope: true
+  ai_act:
+    risk_class: High-risk (Annex III, point 5(b))
+    role: Provider and deployer
+    notes: Put into service before 2 Dec 2027, so the high-risk requirements apply only if it is significantly changed after that date (Art. 111(2)). Controlled by the change gate LCB-REG-06.
+
+- id: AI-02
+  name: FraudGuard
+  status: In production since 2022
+  purpose: Flags suspicious card transactions in real time for the fraud team.
+  business_owner: Head of Payments
+  technical_owner: Head of Data & AI
+  technique: Anomaly detection plus supervised classifier, built in-house
+  inputs: Card transaction stream, device and merchant data
+  output_effect: Holds a transaction and alerts an analyst; the customer is contacted before any block becomes final
+  affected_persons: Cardholders
+  hosting: On premises, DC1 and DC2
+  third_parties: []
+  iso_scope: false
+  ai_act:
+    risk_class: Minimal risk (fraud detection is excluded from Annex III, point 5(b))
+    role: Provider and deployer
+    notes: Only the AI literacy duty (Art. 4) applies. Still covered by the bank-wide DORA framework and GDPR.
+
+- id: AI-03
+  name: Ask Lowland
+  status: Live since 2025
+  purpose: Generative-AI assistant in the mobile app and on the website, answering general product questions.
+  business_owner: Head of Digital Channels
+  technical_owner: Head of Digital Channels
+  technique: Retrieval-augmented generation on a third-party general-purpose AI model (LLMCo, fictional) via API
+  inputs: User questions, public product pages
+  output_effect: Informational answers only. It must not assess eligibility or creditworthiness.
+  affected_persons: App users and website visitors
+  hosting: LLMCo API (EU) plus the bank's app and web platform
+  third_parties: [LLMCo]
+  iso_scope: false
+  ai_act:
+    risk_class: Limited risk (transparency obligations, Art. 50)
+    role: Provider of the chatbot system (built under the bank's name); downstream user of LLMCo's general-purpose model
+    notes: People must be told they are talking to an AI (Art. 50(1), applies since 2 Aug 2026). Machine-readable marking of generated content (Art. 50(2)) applies by 2 Dec 2026 for systems already on the market. If it ever started pre-assessing creditworthiness it would become high-risk.
+
+- id: AI-04
+  name: ScoreX (replaces ScoreEngine v1)
+  status: Planned go-live Q1 2028 (decision D1)
+  purpose: Same intended purpose as AI-01; the vendor's model scores applications and returns a score plus reason codes.
+  business_owner: Head of Retail Lending
+  technical_owner: Head of Data & AI (integration and monitoring)
+  technique: Vendor machine-learning model delivered as a SaaS API by FinModel Ltd (Dublin, fictional)
+  inputs: Same as AI-01, sent to the vendor API
+  output_effect: Same decision bands as AI-01, recalibrated during acceptance testing
+  affected_persons: Consumer credit applicants (natural persons)
+  hosting: FinModel SaaS, EU region
+  third_parties: [FinModel]
+  iso_scope: true
+  ai_act:
+    risk_class: High-risk (Annex III, point 5(b))
+    role: Deployer
+    notes: The bank becomes a provider if it rebrands the system, substantially modifies it or changes its intended purpose (Art. 25(1)). Decision D3 - comply fully at go-live even if transitional relief might be argued.

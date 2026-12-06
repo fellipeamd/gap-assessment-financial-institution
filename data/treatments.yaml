@@ -1,0 +1,145 @@
+# Risk treatment plan (ISO/IEC 27001 and 42001 clause 6.1.3).
+# short: label for the timeline chart (no colons)
+# priority: P1 = legal duty already applies or critical risk; P2 = needed before ScoreX go-live; P3 = improvement
+- id: T-01
+  short: Human review on request
+  start: 2027-01-04
+  action: Define a "human review on request" process for automated declines, with a response time, and give credit analysts authority to overturn the model
+  risks: [R-01]
+  controls: [42001-A.9.2, 42001-A.3.2, LCB-REG-04]
+  owner: Head of Retail Lending
+  due: 2027-02-28
+  priority: P1
+  status: Not started
+
+- id: T-02
+  short: Reasons in rejection letters
+  start: 2027-01-04
+  action: Replace generic rejection letters with the main reasons for the decision, generated from the model's reason codes, and an explanation on request
+  risks: [R-02]
+  controls: [42001-A.8.5, 27001-5.34, LCB-REG-04]
+  owner: Head of Retail Lending
+  due: 2027-02-28
+  priority: P1
+  status: Not started
+
+- id: T-03
+  short: Drift and fairness monitoring
+  start: 2027-02-01
+  action: Set up monthly drift and fairness monitoring with thresholds that escalate to Model Risk Management
+  risks: [R-03]
+  controls: [42001-A.6.2.6, 42001-A.7.4, 27001-8.16]
+  owner: Head of Data & AI
+  due: 2027-06-30
+  priority: P2
+  status: Not started
+
+- id: T-04
+  short: Decision log retention
+  start: 2027-01-04
+  action: Extend decision log retention to at least six months, aligned with the bank's record retention schedule, and make logs tamper-evident
+  risks: [R-04]
+  controls: [27001-8.15, 42001-A.6.2.8, 27001-5.33]
+  owner: Head of IT Operations
+  due: 2027-03-31
+  priority: P2
+  status: Not started
+
+- id: T-05
+  short: CloudCo DORA contract
+  start: 2027-02-01
+  action: Renegotiate the CloudCo contract to add audit and access rights, an exit plan and the other DORA mandatory clauses, and update the register of information
+  risks: [R-05]
+  controls: [27001-5.20, 27001-5.23, LCB-REG-02]
+  owner: Chief Information Officer
+  due: 2027-06-30
+  priority: P2
+  status: Not started
+
+- id: T-06
+  short: ScoreX due diligence and contract
+  start: 2027-03-01
+  action: Run ScoreX due diligence before signing - DORA pre-contract and concentration assessment, DORA contract clauses incl. exit, provider conformity evidence, acceptance testing on the bank's population, and a ban on rebranding or unapproved retraining
+  risks: [R-06]
+  controls: [42001-A.10.3, 42001-A.10.2, 42001-A.6.2.4, 27001-5.20, LCB-REG-05]
+  owner: Head of Retail Lending
+  due: 2027-09-30
+  priority: P2
+  status: Not started
+
+- id: T-07
+  short: Secure analytics workspace
+  start: 2027-01-04
+  action: Move model development to a secure analytics workspace with pseudonymised data, block local copies and delete existing ones
+  risks: [R-07]
+  controls: [27001-8.31, 27001-8.11, 27001-8.1, 27001-8.3, 42001-A.7.5]
+  owner: Chief Information Security Officer
+  due: 2027-03-31
+  priority: P1
+  status: Not started
+
+- id: T-08
+  short: AI incidents in incident process
+  start: 2027-03-01
+  action: Add AI incidents to the incident taxonomy and playbooks, map them to DORA classification and to AI Act serious incidents, and run a tabletop exercise
+  risks: [R-08]
+  controls: [27001-5.24, 27001-5.25, 42001-A.8.4, LCB-REG-01]
+  owner: Chief Information Security Officer
+  due: 2027-06-30
+  priority: P2
+  status: Not started
+
+- id: T-09
+  short: AI literacy programme
+  start: 2027-01-04
+  action: Launch an AI literacy programme for the management body, credit analysts (incl. automation bias and overrides) and IT and risk staff, and track completion
+  risks: [R-09]
+  controls: [27001-6.3, 42001-A.4.6]
+  owner: Head of HR
+  due: 2027-03-31
+  priority: P1
+  status: Not started
+
+- id: T-10
+  short: AI policy and inventory
+  start: 2027-01-04
+  action: Adopt an AI policy approved by the Board, an AI inventory linked to the DORA ICT asset register, and an impact assessment procedure
+  risks: [R-10]
+  controls: [42001-A.2.2, 42001-A.2.3, 27001-5.9, 42001-A.5.2]
+  owner: Chief Risk Officer
+  due: 2027-03-31
+  priority: P1
+  status: Not started
+
+- id: T-11
+  short: FRIA and DPIA for ScoreX
+  start: 2026-12-01
+  action: Finalise the fundamental rights impact assessment for ScoreX, update the DPIA and notify the market surveillance authority before first use
+  risks: [R-10]
+  controls: [LCB-REG-03, 42001-A.5.3, 42001-A.5.4]
+  owner: Chief Risk Officer
+  due: 2027-12-15
+  priority: P2
+  status: In progress
+
+- id: T-12
+  short: Fallback and exit plans
+  start: 2027-04-01
+  action: Write and test a manual fallback procedure for credit decisions and exit plans for CloudCo and FinModel
+  risks: [R-11]
+  controls: [LCB-REG-07, 27001-5.30]
+  owner: Chief Information Officer
+  due: 2027-09-30
+  priority: P3
+  status: Not started
+
+- id: T-13
+  short: ScoreEngine v1 change gate
+  start: 2027-09-01
+  action: Introduce a change gate for ScoreEngine v1 from 1 Nov 2027 - only emergency fixes, each assessed by MRM and Legal against the AI Act transitional rule
+  risks: [R-12]
+  controls: [LCB-REG-06, 27001-8.32]
+  owner: Head of Data & AI
+  due: 2027-11-01
+  priority: P3
+  status: Not started
