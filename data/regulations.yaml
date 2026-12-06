@@ -1,0 +1,46 @@
+# Article titles (short descriptions in our own words) used by the crosswalk.
+# Articles listed here but not referenced by any control are shown as "not covered by this slice".
+dora:
+  name: DORA - Regulation (EU) 2022/2554
+  articles:
+    5: Governance and organisation (management body responsibility)
+    6: ICT risk management framework
+    8: Identification of functions, assets and dependencies
+    9: Protection and prevention
+    10: Detection of anomalous activities
+    11: Response and recovery, ICT business continuity
+    12: Backup, restoration and recovery
+    13: Learning and evolving, training
+    14: Communication
+    17: ICT-related incident management process
+    18: Classification of incidents and cyber threats
+    19: Reporting of major ICT-related incidents
+    24: General requirements for resilience testing
+    25: Testing of ICT tools and systems
+    26: Threat-led penetration testing (TLPT)
+    28: ICT third-party risk - general principles, register, exit
+    29: ICT concentration risk assessment
+    30: Key contractual provisions
+ai_act:
+  name: EU AI Act - Regulation (EU) 2024/1689, as amended by the Digital Omnibus on AI
+  articles:
+    3: Definitions (incl. serious incident)
+    4: AI literacy
+    9: Risk management system (provider)
+    10: Data and data governance (provider)
+    12: Record-keeping, automatic logs (provider)
+    13: Transparency and instructions for use for deployers
+    14: Human oversight
+    15: Accuracy, robustness and cybersecurity
+    25: Responsibilities along the AI value chain
+    26: Obligations of deployers of high-risk AI systems
+    27: Fundamental rights impact assessment
+    47: EU declaration of conformity
+    48: CE marking
+    49: Registration in the EU database
+    50: Transparency for certain AI systems (chatbots, generated content)
+    72: Post-market monitoring (provider)
+    73: Reporting of serious incidents (provider)
+    86: Right to explanation of individual decision-making
+    87: Reporting of infringements
+    111: AI systems already on the market or in service

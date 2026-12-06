@@ -1,0 +1,601 @@
+# Statement of Applicability slice.
+# Labels are our own short descriptions, NOT the ISO control titles or text (ISO standards are copyrighted).
+# status: Implemented | Partially implemented | Planned | Not applicable
+# Bank-specific controls (LCB-REG-*) cover regulatory duties that no ISO control addresses on its own.
+
+# ---------------- ISO/IEC 27001:2022 Annex A ----------------
+- id: 27001-5.9
+  source: ISO/IEC 27001
+  label: Keep an inventory of information and related assets, with owners
+  applicable: true
+  justification: Needed to know which data, models and systems support credit decisions
+  status: Partially implemented
+  evidence: DORA ICT asset register exists; models and training datasets are missing
+  dora: [Art. 8]
+  ai_act: []
+  other: []
+
+- id: 27001-5.19
+  source: ISO/IEC 27001
+  label: Manage security risks arising from suppliers
+  applicable: true
+  justification: CloudCo hosts the ML platform; FinModel will provide the scoring model
+  status: Partially implemented
+  evidence: Third-party risk policy (2024, DORA-aligned)
+  dora: [Art. 28]
+  ai_act: []
+  other: []
+
+- id: 27001-5.20
+  source: ISO/IEC 27001
+  label: Put agreed security requirements into supplier contracts
+  applicable: true
+  justification: DORA prescribes mandatory contract clauses for ICT services
+  status: Partially implemented
+  evidence: CloudCo contract (2021) has no audit rights and no exit plan (F-09)
+  dora: [Art. 30]
+  ai_act: []
+  other: [RTS (EU) 2024/1773]
+
+- id: 27001-5.22
+  source: ISO/IEC 27001
+  label: Monitor, review and manage changes in supplier services
+  applicable: true
+  justification: Vendor model and cloud service change over time and must be monitored
+  status: Partially implemented
+  evidence: Annual supplier review for CloudCo only
+  dora: [Art. 28]
+  ai_act: [Art. 26(5)]
+  other: []
+
+- id: 27001-5.23
+  source: ISO/IEC 27001
+  label: Secure the acquisition, use and exit of cloud services
+  applicable: true
+  justification: ML platform and data pipelines run at CloudCo
+  status: Partially implemented
+  evidence: Cloud security baseline; no tested exit plan
+  dora: [Art. 28, Art. 30]
+  ai_act: []
+  other: []
+
+- id: 27001-5.24
+  source: ISO/IEC 27001
+  label: Plan incident management roles, procedures and playbooks
+  applicable: true
+  justification: Incidents on the credit service must be handled and reported
+  status: Partially implemented
+  evidence: DORA incident procedure (2024); no AI playbooks (F-08)
+  dora: [Art. 17]
+  ai_act: [Art. 26(5)]
+  other: []
+
+- id: 27001-5.25
+  source: ISO/IEC 27001
+  label: Assess events and decide whether they are incidents
+  applicable: true
+  justification: Classification decides if an event is a DORA major incident or an AI Act serious incident
+  status: Partially implemented
+  evidence: DORA classification matrix; AI events not in the taxonomy
+  dora: [Art. 18]
+  ai_act: [Art. 3(49)]
+  other: [RTS (EU) 2024/1772]
+
+- id: 27001-5.26
+  source: ISO/IEC 27001
+  label: Respond to incidents according to documented procedures
+  applicable: true
+  justification: Containment and recovery of the credit service
+  status: Implemented
+  evidence: Incident tickets and post-incident reports
+  dora: [Art. 17, Art. 19]
+  ai_act: [Art. 26(5)]
+  other: []
+
+- id: 27001-5.30
+  source: ISO/IEC 27001
+  label: Plan, test and maintain ICT readiness for business continuity
+  applicable: true
+  justification: Credit decisioning is a critical function for the bank
+  status: Partially implemented
+  evidence: BCP covers core banking; no manual fallback for credit decisions
+  dora: [Art. 11, Art. 12]
+  ai_act: []
+  other: []
+
+- id: 27001-5.31
+  source: ISO/IEC 27001
+  label: Identify and track legal, regulatory and contractual requirements
+  applicable: true
+  justification: DORA, AI Act, GDPR and consumer credit law all apply to the scope
+  status: Partially implemented
+  evidence: Compliance obligations register exists; AI Act and CCD2 not yet added
+  dora: [Art. 6]
+  ai_act: [Art. 26, Art. 27]
+  other: [GDPR, CCD2]
+
+- id: 27001-5.33
+  source: ISO/IEC 27001
+  label: Protect records against loss, tampering and early deletion
+  applicable: true
+  justification: Decision records support complaints, audits and supervisory requests
+  status: Partially implemented
+  evidence: Retention schedule; decision logs kept only 90 days (F-07)
+  dora: []
+  ai_act: [Art. 26(6)]
+  other: [GDPR Art. 5(1)(e)]
+
+- id: 27001-5.34
+  source: ISO/IEC 27001
+  label: Protect personal data and meet privacy obligations
+  applicable: true
+  justification: Scoring processes personal and financial data of applicants
+  status: Partially implemented
+  evidence: DPIA for ScoreEngine (2023), not updated for ScoreX
+  dora: []
+  ai_act: [Art. 26(9)]
+  other: [GDPR Art. 22, GDPR Art. 35]
+
+- id: 27001-6.3
+  source: ISO/IEC 27001
+  label: Run security awareness, education and training
+  applicable: true
+  justification: Staff operating and overseeing the system need relevant skills
+  status: Partially implemented
+  evidence: Annual security e-learning; no AI content (F-04)
+  dora: [Art. 13(6)]
+  ai_act: [Art. 4]
+  other: []
+
+- id: 27001-8.1
+  source: ISO/IEC 27001
+  label: Protect information on user endpoint devices
+  applicable: true
+  justification: Data scientists hold production data on laptops (F-06)
+  status: Partially implemented
+  evidence: Disk encryption and EDR; no restriction on local data copies
+  dora: [Art. 9]
+  ai_act: []
+  other: []
+
+- id: 27001-8.3
+  source: ISO/IEC 27001
+  label: Restrict access to information to what each role needs
+  applicable: true
+  justification: Training data contains personal and financial data
+  status: Partially implemented
+  evidence: Role-based access in core banking; broad access in the analytics zone
+  dora: [Art. 9(4)(c)]
+  ai_act: []
+  other: []
+
+- id: 27001-8.11
+  source: ISO/IEC 27001
+  label: Mask or pseudonymise data where full values are not needed
+  applicable: true
+  justification: Model training rarely needs direct identifiers
+  status: Planned
+  evidence: None yet
+  dora: [Art. 9]
+  ai_act: []
+  other: [GDPR Art. 32]
+
+- id: 27001-8.13
+  source: ISO/IEC 27001
+  label: Back up information and software and test restores
+  applicable: true
+  justification: Models, features and decision logs must be recoverable
+  status: Implemented
+  evidence: Backup policy; quarterly restore tests
+  dora: [Art. 12]
+  ai_act: []
+  other: []
+
+- id: 27001-8.15
+  source: ISO/IEC 27001
+  label: Produce, protect and retain logs of activities and events
+  applicable: true
+  justification: Logs are needed to detect incidents and to reconstruct credit decisions
+  status: Partially implemented
+  evidence: Central log platform; ScoreEngine decision logs kept 90 days (F-07)
+  dora: [Art. 10]
+  ai_act: [Art. 12, Art. 26(6)]
+  other: [RTS (EU) 2024/1774]
+
+- id: 27001-8.16
+  source: ISO/IEC 27001
+  label: Monitor systems for anomalous behaviour
+  applicable: true
+  justification: Unusual approval or decline patterns can signal attacks or model failure
+  status: Partially implemented
+  evidence: SOC monitoring of infrastructure; no business-level model monitoring
+  dora: [Art. 10]
+  ai_act: [Art. 26(5)]
+  other: []
+
+- id: 27001-8.30
+  source: ISO/IEC 27001
+  label: Direct and monitor outsourced system development
+  applicable: false
+  justification: No software development is outsourced within the scope. ScoreX is bought as a finished service and governed through supplier controls 5.19 to 5.23.
+  status: Not applicable
+  evidence: ""
+  dora: []
+  ai_act: []
+  other: []
+
+- id: 27001-8.31
+  source: ISO/IEC 27001
+  label: Separate development, test and production environments
+  applicable: true
+  justification: Model development currently touches production data (F-06)
+  status: Partially implemented
+  evidence: Separate environments for applications, not for analytics
+  dora: [Art. 9]
+  ai_act: []
+  other: [RTS (EU) 2024/1774]
+
+- id: 27001-8.32
+  source: ISO/IEC 27001
+  label: Control changes to systems through a formal process
+  applicable: true
+  justification: Model changes can alter decisions and the bank's AI Act position
+  status: Partially implemented
+  evidence: IT change process; model retraining not treated as a change
+  dora: [Art. 9(4)(e), Art. 8(3)]
+  ai_act: [Art. 25(1), Art. 111(2)]
+  other: []
+
+# ---------------- ISO/IEC 42001:2023 Annex A ----------------
+- id: 42001-A.2.2
+  source: ISO/IEC 42001
+  label: Document an AI policy approved by top management
+  applicable: true
+  justification: Foundation for all AI governance; none exists (F-05)
+  status: Planned
+  evidence: None yet
+  dora: [Art. 5]
+  ai_act: [Art. 26(1)]
+  other: []
+
+- id: 42001-A.2.3
+  source: ISO/IEC 42001
+  label: Align the AI policy with other policies (security, risk, privacy)
+  applicable: true
+  justification: The AI policy must plug into the existing DORA ICT risk framework rather than duplicate it
+  status: Planned
+  evidence: None yet
+  dora: [Art. 6]
+  ai_act: []
+  other: []
+
+- id: 42001-A.3.2
+  source: ISO/IEC 42001
+  label: Define and assign AI roles and responsibilities
+  applicable: true
+  justification: Ownership of the model, oversight and validation must be explicit
+  status: Partially implemented
+  evidence: Model owner named; oversight role of credit analysts undefined
+  dora: [Art. 5]
+  ai_act: [Art. 26(2)]
+  other: []
+
+- id: 42001-A.3.3
+  source: ISO/IEC 42001
+  label: Provide a channel to report concerns about AI systems
+  applicable: true
+  justification: Staff and customers may spot unfair or wrong outcomes first
+  status: Planned
+  evidence: Whistleblowing channel exists but does not mention AI
+  dora: []
+  ai_act: [Art. 87]
+  other: []
+
+- id: 42001-A.4.3
+  source: ISO/IEC 42001
+  label: Document the data resources used by AI systems
+  applicable: true
+  justification: Data sources drive model behaviour and bias
+  status: Partially implemented
+  evidence: Feature list in model documentation; no data lineage
+  dora: [Art. 8]
+  ai_act: [Art. 26(4)]
+  other: []
+
+- id: 42001-A.4.5
+  source: ISO/IEC 42001
+  label: Document the system and computing resources AI systems depend on
+  applicable: true
+  justification: The scoring service depends on CloudCo and, later, FinModel
+  status: Partially implemented
+  evidence: Architecture diagram (2023)
+  dora: [Art. 8, Art. 28]
+  ai_act: []
+  other: []
+
+- id: 42001-A.4.6
+  source: ISO/IEC 42001
+  label: Ensure people working with AI have the needed competences
+  applicable: true
+  justification: Credit analysts, data scientists and managers need different AI skills
+  status: Planned
+  evidence: None yet (F-04)
+  dora: [Art. 13(6)]
+  ai_act: [Art. 4, Art. 26(2)]
+  other: []
+
+- id: 42001-A.5.2
+  source: ISO/IEC 42001
+  label: Define a process to assess the impacts of AI systems
+  applicable: true
+  justification: Required before deploying a system that decides on access to credit
+  status: Planned
+  evidence: None yet (F-05)
+  dora: []
+  ai_act: [Art. 27]
+  other: [GDPR Art. 35]
+
+- id: 42001-A.5.3
+  source: ISO/IEC 42001
+  label: Document and retain impact assessment results
+  applicable: true
+  justification: Results must be shown to the supervisor and kept up to date
+  status: Planned
+  evidence: Draft in docs/03-risk/03-ai-impact-assessment.md
+  dora: []
+  ai_act: [Art. 27(3)]
+  other: []
+
+- id: 42001-A.5.4
+  source: ISO/IEC 42001
+  label: Assess impacts on individuals and groups
+  applicable: true
+  justification: Applicants can be harmed by wrong or discriminatory decisions
+  status: Planned
+  evidence: Draft impact assessment
+  dora: []
+  ai_act: [Art. 27(1)]
+  other: [CCD2]
+
+- id: 42001-A.5.5
+  source: ISO/IEC 42001
+  label: Assess wider societal impacts
+  applicable: true
+  justification: Systematic exclusion from credit affects financial inclusion
+  status: Planned
+  evidence: Draft impact assessment
+  dora: []
+  ai_act: [Art. 27(1)]
+  other: []
+
+- id: 42001-A.6.2.4
+  source: ISO/IEC 42001
+  label: Verify and validate AI systems before and after release
+  applicable: true
+  justification: MRM validates v1; ScoreX needs acceptance testing on the bank's population
+  status: Partially implemented
+  evidence: MRM validation report 2025
+  dora: []
+  ai_act: [Art. 15, Art. 26(1)]
+  other: [EBA/GL/2020/06]
+
+- id: 42001-A.6.2.5
+  source: ISO/IEC 42001
+  label: Release AI systems through a documented deployment gate
+  applicable: true
+  justification: ScoreX go-live must not happen before legal and risk checks are complete
+  status: Planned
+  evidence: None yet
+  dora: [Art. 8(3)]
+  ai_act: [Art. 26(1), Art. 27]
+  other: []
+
+- id: 42001-A.6.2.6
+  source: ISO/IEC 42001
+  label: Monitor AI systems in operation (performance, drift, fairness)
+  applicable: true
+  justification: Model behaviour degrades as the applicant population changes
+  status: Partially implemented
+  evidence: Ad hoc monitoring notebooks (F-03)
+  dora: [Art. 10]
+  ai_act: [Art. 26(5)]
+  other: []
+
+- id: 42001-A.6.2.8
+  source: ISO/IEC 42001
+  label: Define which AI events are logged and for how long
+  applicable: true
+  justification: Each decision must be reconstructable (inputs, score, version, override)
+  status: Partially implemented
+  evidence: Logs exist; 90-day retention (F-07)
+  dora: [Art. 10]
+  ai_act: [Art. 12, Art. 26(6)]
+  other: []
+
+- id: 42001-A.7.4
+  source: ISO/IEC 42001
+  label: Define and check data quality requirements for AI
+  applicable: true
+  justification: Input data must be relevant and representative of applicants
+  status: Partially implemented
+  evidence: Data quality checks in pipelines; no representativeness checks
+  dora: []
+  ai_act: [Art. 26(4), Art. 10]
+  other: []
+
+- id: 42001-A.7.5
+  source: ISO/IEC 42001
+  label: Record where AI data comes from and how it was changed
+  applicable: true
+  justification: Provenance is needed to detect tampering or poisoning of training data
+  status: Planned
+  evidence: None yet
+  dora: [Art. 9]
+  ai_act: [Art. 10]
+  other: []
+
+- id: 42001-A.8.2
+  source: ISO/IEC 42001
+  label: Give users the documentation they need to use the AI system properly
+  applicable: true
+  justification: Credit analysts must understand scores, reason codes and limits
+  status: Planned
+  evidence: None yet
+  dora: []
+  ai_act: [Art. 13, Art. 14]
+  other: []
+
+- id: 42001-A.8.4
+  source: ISO/IEC 42001
+  label: Communicate AI incidents to the people who need to know
+  applicable: true
+  justification: Provider, supervisor and affected applicants may need to be informed
+  status: Planned
+  evidence: None yet
+  dora: [Art. 14, Art. 19]
+  ai_act: [Art. 26(5), Art. 73]
+  other: []
+
+- id: 42001-A.8.5
+  source: ISO/IEC 42001
+  label: Inform affected people about the AI system and its decisions
+  applicable: true
+  justification: Applicants have rights to information and explanation
+  status: Partially implemented
+  evidence: Privacy notice mentions automated decisions; letters are generic (F-02)
+  dora: []
+  ai_act: [Art. 26(11), Art. 86]
+  other: [CCD2 Art. 18, GDPR Arts. 13-15, GDPR Art. 22]
+
+- id: 42001-A.9.2
+  source: ISO/IEC 42001
+  label: Define processes for responsible use, incl. human oversight
+  applicable: true
+  justification: 15% of applications are declined with no human involved (F-01)
+  status: Planned
+  evidence: None yet
+  dora: []
+  ai_act: [Art. 14, Art. 26(1), Art. 26(2)]
+  other: [GDPR Art. 22(3)]
+
+- id: 42001-A.9.4
+  source: ISO/IEC 42001
+  label: Use the AI system only for its intended purpose
+  applicable: true
+  justification: Using ScoreX outside the provider's intended purpose would make the bank a provider
+  status: Planned
+  evidence: None yet
+  dora: []
+  ai_act: [Art. 25(1), Art. 26(1)]
+  other: []
+
+- id: 42001-A.10.2
+  source: ISO/IEC 42001
+  label: Split AI responsibilities clearly between the bank and its suppliers
+  applicable: true
+  justification: Provider and deployer duties differ and must be written down
+  status: Planned
+  evidence: None yet
+  dora: [Art. 30]
+  ai_act: [Art. 25]
+  other: []
+
+- id: 42001-A.10.3
+  source: ISO/IEC 42001
+  label: Select and manage AI suppliers in line with responsible AI
+  applicable: true
+  justification: ScoreX is a high-risk system supplied by a third party
+  status: Planned
+  evidence: None yet
+  dora: [Art. 28, Art. 29, Art. 30]
+  ai_act: [Art. 26(1), Art. 47, Art. 48, Art. 49]
+  other: []
+
+- id: 42001-A.10.4
+  source: ISO/IEC 42001
+  label: Consider the needs of customers of the bank's AI products
+  applicable: false
+  justification: The bank does not supply AI systems or AI services to customers in this scope. Loan applicants are people affected by the system (AI subjects), covered by A.5.4 and A.8.5.
+  status: Not applicable
+  evidence: ""
+  dora: []
+  ai_act: []
+  other: []
+
+# ---------------- Bank-specific regulatory controls ----------------
+- id: LCB-REG-01
+  source: Lowland Credit Bank
+  label: Classify major ICT incidents, incl. AI-caused ones, and report them within DORA deadlines (to the NBB, which forwards them to the ECB)
+  applicable: true
+  justification: ISO incident controls do not prescribe regulatory timelines or templates
+  status: Partially implemented
+  evidence: DORA reporting procedure; AI scenarios missing
+  dora: [Art. 18, Art. 19]
+  ai_act: []
+  other: [RTS (EU) 2024/1772, ITS (EU) 2025/302]
+
+- id: LCB-REG-02
+  source: Lowland Credit Bank
+  label: Maintain and report the DORA register of information for all ICT third-party arrangements
+  applicable: true
+  justification: Regulatory reporting format not covered by ISO supplier controls
+  status: Partially implemented
+  evidence: Register submitted 2025 and 2026; FinModel to be added
+  dora: [Art. 28(3)]
+  ai_act: []
+  other: [ITS (EU) 2024/2956]
+
+- id: LCB-REG-03
+  source: Lowland Credit Bank
+  label: Perform a fundamental rights impact assessment before first use and notify the results to the market surveillance authority
+  applicable: true
+  justification: Explicit AI Act duty for deployers of credit-scoring systems
+  status: Planned
+  evidence: Draft FRIA
+  dora: []
+  ai_act: [Art. 27]
+  other: [GDPR Art. 35]
+
+- id: LCB-REG-04
+  source: Lowland Credit Bank
+  label: Give applicants an explanation and human review of automated credit decisions on request
+  applicable: true
+  justification: Required now by consumer credit law and GDPR, and by the AI Act from Dec 2027
+  status: Planned
+  evidence: None yet
+  dora: []
+  ai_act: [Art. 26(11), Art. 86]
+  other: [CCD2 Art. 18, GDPR Art. 22(3)]
+
+- id: LCB-REG-05
+  source: Lowland Credit Bank
+  label: Check the provider's conformity evidence before go-live (declaration of conformity, CE marking, EU registration, instructions for use)
+  applicable: true
+  justification: Good practice for a deployer; supports use in line with instructions
+  status: Planned
+  evidence: None yet
+  dora: []
+  ai_act: [Art. 13, Art. 26(1), Art. 47, Art. 48, Art. 49]
+  other: []
+
+- id: LCB-REG-06
+  source: Lowland Credit Bank
+  label: Change gate for ScoreEngine v1 - assess every change after 2 Dec 2027 for significance under the AI Act transitional rule
+  applicable: true
+  justification: A significant change would trigger all high-risk requirements for a system due for retirement
+  status: Planned
+  evidence: None yet
+  dora: []
+  ai_act: [Art. 25(1), Art. 111(2)]
+  other: []
+
+- id: LCB-REG-07
+  source: Lowland Credit Bank
+  label: Maintain exit plans for CloudCo and FinModel and a manual fallback for credit decisions
+  applicable: true
+  justification: DORA requires exit strategies for ICT services supporting critical functions
+  status: Planned
+  evidence: None yet
+  dora: [Art. 11, Art. 28(8)]
+  ai_act: []
+  other: []

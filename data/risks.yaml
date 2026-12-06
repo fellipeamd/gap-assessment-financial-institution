@@ -1,0 +1,171 @@
+# Integrated risk register (ISMS + AIMS) for the retail credit decisioning service.
+# Method: docs/03-risk/01-risk-methodology.md. Scores are likelihood x impact on 1-5 scales.
+# domain: ISMS | AIMS | Both    treatment: reduce | accept | avoid | transfer
+
+- id: R-01
+  title: Applicants cannot get an effective human review of automated declines
+  description: About 15% of applications are declined automatically and there is no defined way for an applicant to obtain human intervention, nor do credit analysts have the training or authority to challenge the model.
+  domain: AIMS
+  systems: [AI-01, AI-04]
+  facts: [F-01, F-04]
+  issues: [I-05, I-06]
+  owner: Head of Retail Lending
+  impact_driver: Regulatory and harm to individuals
+  inherent: {likelihood: 5, impact: 4}
+  treatment: reduce
+  controls: [42001-A.9.2, 42001-A.3.2, 42001-A.8.2, 27001-6.3, 27001-5.31, LCB-REG-04]
+  residual: {likelihood: 2, impact: 3}
+
+- id: R-02
+  title: Rejected applicants receive no meaningful explanation
+  description: Rejection letters use a generic reason, so applicants cannot understand or contest the decision and the bank cannot show it meets its explanation duties.
+  domain: AIMS
+  systems: [AI-01, AI-04]
+  facts: [F-02]
+  issues: [I-05]
+  owner: Head of Retail Lending
+  impact_driver: Regulatory
+  inherent: {likelihood: 5, impact: 3}
+  treatment: reduce
+  controls: [42001-A.8.5, 27001-5.34, 27001-5.31, LCB-REG-04]
+  residual: {likelihood: 2, impact: 3}
+
+- id: R-03
+  title: Model drift or emerging bias goes undetected between validations
+  description: The applicant population and economy change; without continuous monitoring, accuracy can degrade or outcomes can become unfair to a group for months before the next validation.
+  domain: AIMS
+  systems: [AI-01, AI-04]
+  facts: [F-03]
+  issues: [I-05]
+  owner: Head of Data & AI
+  impact_driver: Harm to individuals and credit losses
+  inherent: {likelihood: 4, impact: 4}
+  treatment: reduce
+  controls: [42001-A.6.2.6, 42001-A.6.2.4, 42001-A.7.4, 42001-A.5.4, 42001-A.4.3, 27001-8.16]
+  residual: {likelihood: 2, impact: 4}
+
+- id: R-04
+  title: Decision logs are too short-lived to reconstruct credit decisions
+  description: Logs are deleted after 90 days, so complaints, audits and supervisory questions about older decisions cannot be answered with evidence.
+  domain: Both
+  systems: [AI-01, AI-04]
+  facts: [F-07]
+  issues: [I-01]
+  owner: Head of IT Operations
+  impact_driver: Regulatory
+  inherent: {likelihood: 4, impact: 3}
+  treatment: reduce
+  controls: [42001-A.6.2.8, 27001-8.15, 27001-5.33]
+  residual: {likelihood: 1, impact: 3}
+
+- id: R-05
+  title: CloudCo contract lacks DORA mandatory clauses
+  description: The 2021 contract has no audit and access rights and no exit plan, and misses other DORA clauses such as incident support and termination rights, exposing the bank to supervisory findings and weak leverage in a crisis.
+  domain: ISMS
+  systems: [AI-01]
+  facts: [F-09]
+  issues: [I-02]
+  owner: Chief Information Officer
+  impact_driver: Regulatory
+  inherent: {likelihood: 4, impact: 4}
+  treatment: reduce
+  controls: [27001-5.19, 27001-5.20, 27001-5.22, 27001-5.23, LCB-REG-02]
+  residual: {likelihood: 2, impact: 3}
+
+- id: R-06
+  title: ScoreX is onboarded without adequate AI Act and DORA due diligence
+  description: Follows from decision D1. The bank could sign and go live with a vendor high-risk system without checking the provider's conformity, without DORA contract terms and exit options, or could accidentally become the provider by retraining or rebranding it.
+  domain: Both
+  systems: [AI-04]
+  facts: []
+  issues: [I-01, I-02]
+  owner: Head of Retail Lending
+  impact_driver: Regulatory and harm to individuals
+  inherent: {likelihood: 3, impact: 5}
+  treatment: reduce
+  controls: [42001-A.10.2, 42001-A.10.3, 42001-A.9.4, 42001-A.6.2.5, 42001-A.6.2.4, 27001-5.19, 27001-5.20, 27001-5.22, 27001-8.32, LCB-REG-02, LCB-REG-05]
+  residual: {likelihood: 2, impact: 4}
+
+- id: R-07
+  title: Production customer data on laptops is leaked or training data is tampered with
+  description: Copies of production data on data scientists' laptops could be stolen or lost, and uncontrolled local data makes training-data poisoning hard to detect.
+  domain: Both
+  systems: [AI-01]
+  facts: [F-06]
+  issues: [I-03, I-04]
+  owner: Head of Data & AI
+  impact_driver: Regulatory and reputation
+  inherent: {likelihood: 4, impact: 4}
+  treatment: reduce
+  controls: [27001-8.1, 27001-8.3, 27001-8.11, 27001-8.31, 27001-5.34, 42001-A.4.3, 42001-A.7.5]
+  residual: {likelihood: 2, impact: 3}
+
+- id: R-08
+  title: AI incidents are not detected, classified or reported in time
+  description: Biased outcomes, model failure or poisoned data are not part of the incident taxonomy, so they may not be escalated, classified under DORA or reported to the AI provider.
+  domain: Both
+  systems: [AI-01, AI-04]
+  facts: [F-08]
+  issues: [I-04]
+  owner: Chief Information Security Officer
+  impact_driver: Regulatory
+  inherent: {likelihood: 3, impact: 4}
+  treatment: reduce
+  controls: [27001-5.24, 27001-5.25, 27001-5.26, 27001-8.15, 27001-8.16, 42001-A.8.4, 42001-A.3.3, LCB-REG-01]
+  residual: {likelihood: 2, impact: 3}
+
+- id: R-09
+  title: Credit analysts rubber-stamp model recommendations (automation bias)
+  description: Untrained credit analysts tend to follow the score, so human oversight exists on paper only. The AI literacy duty already applies.
+  domain: AIMS
+  systems: [AI-01, AI-04]
+  facts: [F-04]
+  issues: [I-06]
+  owner: Head of Retail Lending
+  impact_driver: Harm to individuals
+  inherent: {likelihood: 4, impact: 3}
+  treatment: reduce
+  controls: [27001-6.3, 42001-A.4.6, 42001-A.3.2, 42001-A.8.2]
+  residual: {likelihood: 2, impact: 2}
+
+- id: R-10
+  title: No AI governance framework, so compliance cannot be demonstrated
+  description: Without an AI policy, an inventory and an impact assessment process, the bank cannot show the supervisor how AI risk is managed, and the fundamental rights impact assessment for ScoreX may not be ready before go-live.
+  domain: AIMS
+  systems: [AI-01, AI-02, AI-03, AI-04]
+  facts: [F-05]
+  issues: [I-01, I-09]
+  owner: Chief Risk Officer
+  impact_driver: Regulatory
+  inherent: {likelihood: 4, impact: 4}
+  treatment: reduce
+  controls: [42001-A.2.2, 42001-A.2.3, 42001-A.3.2, 42001-A.5.2, 42001-A.5.3, 42001-A.5.4, 42001-A.5.5, 27001-5.9, 27001-5.31, LCB-REG-03]
+  residual: {likelihood: 2, impact: 3}
+
+- id: R-11
+  title: Outage at CloudCo or FinModel stops credit decisions
+  description: The scoring service depends on one cloud provider today and a SaaS vendor tomorrow; an outage or sudden exit would halt online lending.
+  domain: ISMS
+  systems: [AI-01, AI-04]
+  facts: []
+  issues: [I-02, I-07]
+  owner: Chief Information Officer
+  impact_driver: Operational
+  inherent: {likelihood: 3, impact: 3}
+  treatment: reduce
+  controls: [27001-5.30, 27001-8.13, 27001-5.23, 27001-5.22, 42001-A.4.5, LCB-REG-07]
+  residual: {likelihood: 2, impact: 3}
+
+- id: R-12
+  title: A change to ScoreEngine v1 after 2 Dec 2027 triggers all high-risk obligations
+  description: Follows from decision D1. v1 benefits from the AI Act transitional rule only while it is not significantly changed. An unplanned retrain or redesign before retirement would require full provider compliance, incl. conformity assessment.
+  domain: AIMS
+  systems: [AI-01]
+  facts: []
+  issues: [I-01]
+  owner: Head of Data & AI
+  impact_driver: Regulatory
+  inherent: {likelihood: 2, impact: 4}
+  treatment: reduce
+  controls: [27001-8.32, LCB-REG-06]
+  residual: {likelihood: 1, impact: 4}

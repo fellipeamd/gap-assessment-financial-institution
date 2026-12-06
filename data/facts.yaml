@@ -1,0 +1,20 @@
+# Gaps observed in the (fictional) kickoff interview.
+# Source: docs/01-context/01-client-profile.md. Every gap must be traced to at least one risk.
+- id: F-01
+  text: About 15% of loan applications are declined by the model alone, with no way to ask a person to review the decision
+- id: F-02
+  text: Rejection letters only say the application does not meet the bank's criteria
+- id: F-03
+  text: The model is validated once a year and nobody checks between validations for drift or unfairness
+- id: F-04
+  text: Credit analysts who should oversee the model have never been trained on AI
+- id: F-05
+  text: No AI policy and no list of the bank's AI systems
+- id: F-06
+  text: Data scientists copy real customer data to their laptops to train models
+- id: F-07
+  text: Credit decision logs are deleted after 90 days
+- id: F-08
+  text: The incident process covers outages and cyberattacks but not AI problems
+- id: F-09
+  text: The CloudCo contract (2021) has no audit rights and no exit plan
